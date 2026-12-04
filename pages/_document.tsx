@@ -59,11 +59,6 @@ class MyDocument extends Document {
             </>
           )}
 
-          { /* ✅ FAVICON - Use nowa.svg from public folder root */}
-          <link rel="icon" href="/nowa.svg?v=2" type="image/svg+xml" />
-          <link rel="alternate icon" href="/nowa.png?v=2" type="image/png" />
-          <link rel="apple-touch-icon" href="/nowa.svg?v=2" />
-          
           <link rel="preload" as="image" href={svgSprite.href} />
         </Head>
         <body>
