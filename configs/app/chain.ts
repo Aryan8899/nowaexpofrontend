@@ -20,10 +20,10 @@ const verificationType: NetworkVerificationType = (() => {
 })();
 
 // Hardcoded RPC URL
-const rpcUrls = ['https://tnode2.nowa.finance'];
+const rpcUrls = ['https://mainnet-alpha.nowa.finance'];
 
 const chain = Object.freeze({
-  id: '22052010',
+  id: '220510',
   name: getEnvValue('NEXT_PUBLIC_NETWORK_NAME'),
   shortName: getEnvValue('NEXT_PUBLIC_NETWORK_SHORT_NAME'),
   currency: {
