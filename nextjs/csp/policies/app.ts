@@ -47,6 +47,7 @@ export function app(): CspDev.DirectiveDescriptor {
       'https://prover-api-testnet.nowa.finance',
       'https://zk-alpha-prover-api.nowa.finance',
       'https://infragrid.v.network', // RPC providers
+      "https://alphaproverapi.nowa.finance",
 
       // token API
       'https://api-nowatoken.tarality.io',  // 👈 ye add karo
