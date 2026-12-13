@@ -393,7 +393,7 @@ const PropertyBatchesPage = () => {
                         <ExternalLinkIconSVG />
                       </a>
 
-                      <button
+                      {/* <button
                         onClick={(e) => {
                           e.stopPropagation();
                           router.push({
@@ -415,7 +415,7 @@ const PropertyBatchesPage = () => {
                         onMouseLeave={(e) => (e.currentTarget.style.opacity = '0.6')}
                       >
                         <ExternalLinkIconSVG />
-                      </button>
+                      </button> */}
                     </Flex>
                   </td>
 

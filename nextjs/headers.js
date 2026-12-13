@@ -13,6 +13,7 @@ async function headers() {
       'https://tnode2.nowa.finance',
       'https://api.anthropic.com',
       'https://prover-api-testnet.nowa.finance',
+      'https://zk-alpha-prover-api.nowa.finance',
       'https://testnetbackend.nowa.finance/',
       "http://172.16.16.45:4000",
       'ws://172.16.16.45:4000',

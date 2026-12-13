@@ -45,6 +45,7 @@ export function app(): CspDev.DirectiveDescriptor {
       ...config.chain.rpcUrls,
       // prover service used by property batches UI
       'https://prover-api-testnet.nowa.finance',
+      'https://zk-alpha-prover-api.nowa.finance',
       'https://infragrid.v.network', // RPC providers
 
       // token API
