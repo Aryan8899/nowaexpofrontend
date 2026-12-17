@@ -50,7 +50,8 @@ export function app(): CspDev.DirectiveDescriptor {
       "https://alphaproverapi.nowa.finance",
 
       // token API
-      'https://api-nowatoken.tarality.io',  // 👈 ye add karo
+      'https://api-nowatoken.tarality.io',
+      'https://api-orderbookmainnet.nowa.finance',
 
 
       // github (spec for api-docs page)
