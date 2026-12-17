@@ -5,6 +5,7 @@ import type { TokenTransfer } from 'types/api/tokenTransfer';
 import type { ClusterChainConfig } from 'types/multichain';
 
 import getCurrencyValue from 'lib/getCurrencyValue';
+import useTokenPrices from 'lib/hooks/useTokenPrices';
 import { NFT_TOKEN_TYPE_IDS } from 'lib/token/tokenTypes';
 import { Badge } from 'toolkit/chakra/badge';
 import { Skeleton } from 'toolkit/chakra/skeleton';
@@ -23,14 +24,15 @@ type Props = {
 };
 
 const TokenTransfersListItem = ({ item, isLoading, chainData }: Props) => {
+  const { getPrice } = useTokenPrices();
 
-  const { valueStr } = item.total && 'value' in item.total && item.total.value !== null ? getCurrencyValue({
+  const { valueStr, usd } = item.total && 'value' in item.total && item.total.value !== null ? getCurrencyValue({
     value: item.total.value,
-    exchangeRate: item.token?.exchange_rate,
+    exchangeRate: getPrice(item.token?.address_hash) ?? item.token?.exchange_rate,
     accuracy: 8,
     accuracyUsd: 2,
     decimals: item.total.decimals || '0',
-  }) : { valueStr: null };
+  }) : { valueStr: null, usd: null };
 
   return (
     <ListItemMobileGrid.Container>
@@ -107,6 +109,11 @@ const TokenTransfersListItem = ({ item, isLoading, chainData }: Props) => {
                 minW="auto"
                 maxW="100px"
               />
+              { usd && (
+                <Skeleton loading={ isLoading } color="text.secondary" wordBreak="break-all">
+                  <span>(${ usd })</span>
+                </Skeleton>
+              ) }
             </Flex>
           </ListItemMobileGrid.Value>
         </>

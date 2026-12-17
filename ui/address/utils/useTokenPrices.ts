@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import BigNumber from 'bignumber.js';
 import React from 'react';
+import usePairPrices from 'lib/hooks/useTokenPrices';
 
 import type { AddressTokenBalance } from 'types/api/address';
 import type { TokenPricesResponse } from 'types/client/tokenPrices';
@@ -28,15 +29,23 @@ export default function useTokenPrices() {
 // lowercased contract address -> Binance price, for the configured tokens that have one.
 export function useTokenPriceMap() {
   const { data } = useTokenPrices();
+  const { prices: pairPrices } = usePairPrices();
+
   return React.useMemo(() => {
     const map = new Map<string, string>();
     data?.tokens.forEach(({ address, price }) => {
       if (price) {
-        map.set(address, price);
+        map.set(address.toLowerCase(), price);
       }
     });
+    // orderbook pairs API wins over Binance
+    if (pairPrices) {
+      Object.entries(pairPrices).forEach(([ address, price ]) => {
+        map.set(address.toLowerCase(), String(price));
+      });
+    }
     return map;
-  }, [ data ]);
+  }, [ data, pairPrices ]);
 }
 
 type PriceableToken = {

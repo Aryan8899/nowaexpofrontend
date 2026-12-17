@@ -14,6 +14,7 @@ import { useMultichainContext } from 'lib/contexts/multichain';
 import throwOnResourceLoadError from 'lib/errors/throwOnResourceLoadError';
 import getCurrencyValue from 'lib/getCurrencyValue';
 import useIsMounted from 'lib/hooks/useIsMounted';
+import useTokenPrices from 'lib/hooks/useTokenPrices';
 import { TOKEN_COUNTERS } from 'stubs/token';
 import { Link } from 'toolkit/chakra/link';
 import { Skeleton } from 'toolkit/chakra/skeleton';
@@ -47,6 +48,7 @@ const TokenDetails = ({ tokenQuery }: Props) => {
 
   const appActionData = useAppActionData(hash);
   const priceMap = useTokenPriceMap();
+  const { getPrice } = useTokenPrices();
 
   const changeUrlAndScroll = useCallback((tab: TokenTabs) => () => {
 
@@ -97,9 +99,19 @@ const TokenDetails = ({ tokenQuery }: Props) => {
     type,
   } = tokenQuery.data || {};
 
-  // Blockscout has no rate on this chain; fall back to the Binance price for tokens listed in TOKENS / TOKEN_ADDRESS.
-  const exchangeRate = apiExchangeRate ||
+  // Price priority: orderbook pairs API, then Blockscout, then the Binance fallback map.
+  const pairsPrice = getPrice(addressHash);
+
+  const exchangeRate = pairsPrice ||
+    apiExchangeRate ||
     (type === 'ERC-20' && addressHash ? priceMap.get(addressHash.toLowerCase()) : undefined);
+
+  // Blockscout gives no market cap here, so use total supply * price
+  const marketCapValue = marketCap || (
+    exchangeRate && totalSupply && decimals ?
+      BigNumber(totalSupply).div(BigNumber(10).pow(decimals)).times(exchangeRate).toFixed(2) :
+      undefined
+  );
 
   let totalSupplyValue;
   let totalSupplyValueFull;
@@ -131,17 +143,17 @@ const TokenDetails = ({ tokenQuery }: Props) => {
         </>
       ) }
 
-      { marketCap && (
+      { marketCapValue && (
         <>
           <DetailedInfo.ItemLabel
-            hint="Circulating supply * Price"
+            hint="Total supply * Price"
             isLoading={ tokenQuery.isPlaceholderData }
           >
             Market cap
           </DetailedInfo.ItemLabel>
           <DetailedInfo.ItemValue>
             <Skeleton loading={ tokenQuery.isPlaceholderData } display="inline-block">
-              <span>{ `$${ BigNumber(marketCap).toFormat() }` }</span>
+              <span>{ `$${ BigNumber(marketCapValue).toFormat() }` }</span>
             </Skeleton>
           </DetailedInfo.ItemValue>
         </>

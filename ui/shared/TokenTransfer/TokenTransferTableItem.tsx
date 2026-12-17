@@ -5,6 +5,7 @@ import type { TokenTransfer } from 'types/api/tokenTransfer';
 import type { ClusterChainConfig } from 'types/multichain';
 
 import getCurrencyValue from 'lib/getCurrencyValue';
+import useTokenPrices from 'lib/hooks/useTokenPrices';
 import { getTokenTypeName } from 'lib/token/tokenTypes';
 import { Badge } from 'toolkit/chakra/badge';
 import { Skeleton } from 'toolkit/chakra/skeleton';
@@ -40,9 +41,11 @@ const TokenTransferTableItem = ({
   isLoading,
   chainData,
 }: Props) => {
+  const { getPrice } = useTokenPrices();
+
   const { usd, valueStr } = total && 'value' in total && total.value !== null ? getCurrencyValue({
     value: total.value,
-    exchangeRate: token?.exchange_rate,
+    exchangeRate: getPrice(token?.address_hash) ?? token?.exchange_rate,
     accuracy: 8,
     accuracyUsd: 2,
     decimals: total.decimals || '0',

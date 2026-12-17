@@ -5,6 +5,7 @@ import type { TokenTransfer } from 'types/api/tokenTransfer';
 import type { ClusterChainConfig } from 'types/multichain';
 
 import getCurrencyValue from 'lib/getCurrencyValue';
+import useTokenPrices from 'lib/hooks/useTokenPrices';
 import { NFT_TOKEN_TYPE_IDS } from 'lib/token/tokenTypes';
 import { Badge } from 'toolkit/chakra/badge';
 import { Skeleton } from 'toolkit/chakra/skeleton';
@@ -24,13 +25,15 @@ type Props = {
 };
 
 const TokenTransferTableItem = ({ item, isLoading, chainData }: Props) => {
-  const { valueStr } = item.total && 'value' in item.total && item.total.value !== null ? getCurrencyValue({
+  const { getPrice } = useTokenPrices();
+
+  const { valueStr, usd } = item.total && 'value' in item.total && item.total.value !== null ? getCurrencyValue({
     value: item.total.value,
-    exchangeRate: item.token?.exchange_rate,
+    exchangeRate: getPrice(item.token?.address_hash) ?? item.token?.exchange_rate,
     accuracy: 8,
     accuracyUsd: 2,
     decimals: item.total.decimals || '0',
-  }) : { valueStr: null };
+  }) : { valueStr: null, usd: null };
 
   return (
     <TableRow>
@@ -88,19 +91,26 @@ const TokenTransferTableItem = ({ item, isLoading, chainData }: Props) => {
       </TableCell>
       <TableCell isNumeric verticalAlign="top">
         { (item.token && valueStr) ? (
-          <Flex gap={ 2 } overflow="hidden" justifyContent="flex-end">
-            <Skeleton loading={ isLoading } wordBreak="break-all">
-              { valueStr }
-            </Skeleton>
-            <TokenEntity
-              token={ item.token }
-              isLoading={ isLoading }
-              onlySymbol
-              noCopy
-              width="auto"
-              minW="auto"
-              maxW="100px"
-            />
+          <Flex flexDirection="column" alignItems="flex-end" gap={ 1 }>
+            <Flex gap={ 2 } overflow="hidden" justifyContent="flex-end">
+              <Skeleton loading={ isLoading } wordBreak="break-all">
+                { valueStr }
+              </Skeleton>
+              <TokenEntity
+                token={ item.token }
+                isLoading={ isLoading }
+                onlySymbol
+                noCopy
+                width="auto"
+                minW="auto"
+                maxW="100px"
+              />
+            </Flex>
+            { usd && (
+              <Skeleton loading={ isLoading } color="text.secondary" wordBreak="break-all">
+                <span>${ usd }</span>
+              </Skeleton>
+            ) }
           </Flex>
         ) : <Skeleton loading={ isLoading }>-</Skeleton>
         }
