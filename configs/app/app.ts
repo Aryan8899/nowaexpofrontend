@@ -3,7 +3,7 @@ import { getEnvValue } from './utils';
 const appPort = getEnvValue('NEXT_PUBLIC_APP_PORT');
 const appSchema = getEnvValue('NEXT_PUBLIC_APP_PROTOCOL');
 const appHost = getEnvValue('NEXT_PUBLIC_APP_HOST');
-const baseUrl = 'https://mainnetalpha.nowa.finance';
+const baseUrl = 'https://nowascan.com';
 const isDev = getEnvValue('NEXT_PUBLIC_APP_ENV') === 'development';
 const isReview = getEnvValue('NEXT_PUBLIC_APP_ENV') === 'review';
 const isPw = getEnvValue('NEXT_PUBLIC_APP_INSTANCE') === 'pw';
