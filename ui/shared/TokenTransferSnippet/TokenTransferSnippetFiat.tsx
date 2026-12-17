@@ -4,6 +4,7 @@ import React from 'react';
 import type { TokenInfo } from 'types/api/token';
 
 import getCurrencyValue from 'lib/getCurrencyValue';
+import useTokenPrices from 'lib/hooks/useTokenPrices';
 import TokenEntity from 'ui/shared/entities/token/TokenEntity';
 
 interface Props {
@@ -11,10 +12,14 @@ interface Props {
   value: string;
   decimals: string | null;
 }
+
 const FtTokenTransferSnippet = ({ token, value, decimals }: Props) => {
+  const { getPrice } = useTokenPrices();
+  const apiPrice = getPrice(token.address_hash);
+
   const { valueStr, usd } = getCurrencyValue({
     value: value,
-    exchangeRate: token.exchange_rate,
+    exchangeRate: apiPrice ?? token.exchange_rate,
     accuracyUsd: 2,
     decimals: decimals,
   });

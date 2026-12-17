@@ -19,6 +19,7 @@ async function headers() {
       "http://172.16.16.45:4000",
       'ws://172.16.16.45:4000',
       'https://mainnet-alpha.nowa.finance',
+      "https://api-orderbookmainnet.nowa.finance/api/pairs",
       'https://testnet.nowa.finance',
       'wss://apiexplorer.nowa.finance',
       'https://testnetbackend.nowa.finance',
