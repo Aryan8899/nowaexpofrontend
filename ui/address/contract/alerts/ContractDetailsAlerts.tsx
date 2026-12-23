@@ -61,11 +61,13 @@ const ContractDetailsAlerts = ({ data, isLoading, addressData, channel }: Props)
         </Alert>
       ) }
       <ContractDetailsAlertVerificationSource data={ data }/>
+      { /*
       { (data?.is_changed_bytecode || isChangedBytecodeSocket) && (
         <Alert status="warning">
           Warning! Contract bytecode has been changed and does not match the verified one. Therefore, interaction with this smart contract may be risky.
         </Alert>
       ) }
+      */ }
       { !data?.is_verified && data?.verified_twin_address_hash && (!addressData.proxy_type || addressData.proxy_type === 'unknown') && (
         <Alert status="warning" whiteSpace="pre-wrap">
           <span>Contract is not verified. However, we found a verified contract with the same bytecode in Blockscout DB </span>
